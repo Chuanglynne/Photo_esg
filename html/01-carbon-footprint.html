@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 什麼是「碳足跡」？ — A4 排版預覽稿</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: #e5e5e5;
+      color: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .preview-bar {
+      width: 210mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .status-badge {
+      padding: 2px 8px;
+      border: 1px solid #999;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .status-badge.overflow {
+      border-color: #111;
+      background: #222;
+      color: #fff;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      border: 1px solid #bdbdbd;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      padding: 13mm 15mm;
+      display: flex;
+      flex-direction: column;
+      gap: 5mm;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 1. Header */
+    .header {
+      border-bottom: 2px solid #1a1a1a;
+      padding-bottom: 3.5mm;
+      text-align: center;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9pt;
+      letter-spacing: 0.08em;
+      color: #555;
+      margin-bottom: 2mm;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-size: 24pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #111;
+      margin-bottom: 2mm;
+    }
+
+    .subtitle {
+      font-size: 11pt;
+      color: #333;
+      background: #f5f5f5;
+      border: 1px solid #d0d0d0;
+      display: inline-block;
+      padding: 1.5mm 5mm;
+    }
+
+    /* 2. Formula */
+    .formula-box {
+      border: 1.5px solid #222;
+      background: #fafafa;
+      padding: 3mm 5mm;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #444;
+      border: 1px solid #999;
+      background: #fff;
+      padding: 0.5mm 2.5mm;
+      margin-bottom: 1.5mm;
+    }
+
+    .formula-math {
+      font-size: 13pt;
+      margin: 1mm 0;
+    }
+
+    .formula-math .katex-display {
+      margin: 0.5mm 0;
+    }
+
+    .formula-note {
+      font-size: 9.5pt;
+      color: #444;
+      margin-top: 1.5mm;
+    }
+
+    /* 3. Radial Stage (Hero + Callouts) */
+    .radial-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1mm 0;
+    }
+
+    .connector-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .callout-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10mm;
+      position: relative;
+      z-index: 1;
+    }
+
+    .callout-card {
+      border: 1.5px solid #222;
+      background: #fff;
+      padding: 3.5mm 4mm;
+      display: flex;
+      gap: 3mm;
+      align-items: flex-start;
+      min-height: 36mm;
+    }
+
+    .icon-placeholder {
+      width: 14mm;
+      height: 14mm;
+      flex-shrink: 0;
+      border: 1.5px dashed #777;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 7.5pt;
+      color: #555;
+      line-height: 1.25;
+      padding: 1mm;
+    }
+
+    .callout-body h2 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 1.5mm;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 1mm;
+    }
+
+    .callout-body p {
+      font-size: 9.8pt;
+      color: #333;
+      line-height: 1.48;
+    }
+
+    .hero-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      margin: 2mm 0;
+    }
+
+    .hero-placeholder {
+      width: 118mm;
+      height: 68mm;
+      border: 2px dashed #555;
+      background: #f6f6f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6mm 8mm;
+      gap: 2.5mm;
+    }
+
+    .hero-label {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #333;
+      border: 1px solid #777;
+      background: #fff;
+      padding: 1mm 3mm;
+    }
+
+    .hero-desc {
+      font-size: 10pt;
+      color: #444;
+      max-width: 92mm;
+      line-height: 1.5;
+    }
+
+    /* 4. Footer Takeaway */
+    .footer-takeaway {
+      border: 2px solid #1a1a1a;
+      background: #f2f2f2;
+      padding: 3.5mm 5mm;
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .takeaway-tag {
+      font-size: 9pt;
+      font-weight: 700;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 1.2mm 3mm;
+      white-space: nowrap;
+    }
+
+    .takeaway-text {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .preview-bar {
+        display: none;
+      }
+      .a4-sheet {
+        border: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <span>Stage 2 中繼預覽稿（A4 直式 210mm × 297mm｜中心主圖輻射型｜無美化插圖）</span>
+    <span id="fit-status" class="status-badge">檢查版面中...</span>
+  </div>
+
+  <main class="a4-sheet" id="a4-sheet">
+    <header class="header">
+      <div class="meta-row">
+        <span>ESG 永續圖卡系列｜一般大眾科普</span>
+        <span>NO. 01 · CARBON FOOTPRINT</span>
+      </div>
+      <h1>01 什麼是「碳足跡」？</h1>
+      <p class="subtitle">一項產品或活動從誕生到結束，累積排放的溫室氣體總量。</p>
+    </header>
+
+    <section class="formula-box">
+      <span class="section-tag">核心公式</span>
+      <div class="formula-math">
+        $$\text{碳足跡} = \text{活動數據} \times \text{碳排係數}$$
+      </div>
+      <p class="formula-note">
+        白話說明：做了多少事（如用電度數、行駛公里數）× 每單位產生的二氧化碳當量（$\text{kg CO}_2\text{e}$）。
+      </p>
+    </section>
+
+    <section class="radial-stage">
+      <svg class="connector-layer" viewBox="0 0 180 160" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="42" y1="38" x2="62" y2="56" stroke="#777" stroke-width="0.6" stroke-dasharray="2,1.5" />
+        <line x1="138" y1="38" x2="118" y2="56" stroke="#777" stroke-width="0.6" stroke-dasharray="2,1.5" />
+        <line x1="42" y1="122" x2="62" y2="104" stroke="#777" stroke-width="0.6" stroke-dasharray="2,1.5" />
+        <line x1="138" y1="122" x2="118" y2="104" stroke="#777" stroke-width="0.6" stroke-dasharray="2,1.5" />
+      </svg>
+
+      <div class="callout-row">
+        <article class="callout-card">
+          <div class="icon-placeholder">小圖示<br />工廠齒輪</div>
+          <div class="callout-body">
+            <h2>1. 原料與製造</h2>
+            <p>從開採原料到工廠組裝，機器耗電與加工都會留下碳足跡。</p>
+          </div>
+        </article>
+
+        <article class="callout-card">
+          <div class="icon-placeholder">小圖示<br />貨車貨輪</div>
+          <div class="callout-body">
+            <h2>2. 運輸與配送</h2>
+            <p>貨車、海運或空運把商品送到門市與你手上，燃料燃燒產生碳排。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-wrapper">
+        <div class="hero-placeholder">
+          <span class="hero-label">中央主插圖佔位框（HERO ILLUSTRATION）</span>
+          <p class="hero-desc">
+            簡潔大腳印輪廓，腳印內部呈現地球與杯裝咖啡／日常用品的「生命週期循環環」，四周以細線與小箭頭連接 4 個階段。
+          </p>
+        </div>
+      </div>
+
+      <div class="callout-row">
+        <article class="callout-card">
+          <div class="icon-placeholder">小圖示<br />插頭家電</div>
+          <div class="callout-body">
+            <h2>3. 日常使用</h2>
+            <p>使用電器插電、開車加油或洗熱水澡，是生活中最直接的碳排放。</p>
+          </div>
+        </article>
+
+        <article class="callout-card">
+          <div class="icon-placeholder">小圖示<br />循環箭頭</div>
+          <div class="callout-body">
+            <h2>4. 廢棄與回收</h2>
+            <p>商品丟棄後進入焚化或掩埋，或是送去再生利用，也會計入最終碳排。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer-takeaway">
+      <span class="takeaway-tag">一句話行動總結</span>
+      <p class="takeaway-text">看懂產品碳標籤，優先選在地、耐用與可回收的日常用品！</p>
+    </footer>
+  </main>
+
+  <script>
+    window.addEventListener("load", () => {
+      const sheet = document.getElementById("a4-sheet");
+      const badge = document.getElementById("fit-status");
+      const isOverflow = sheet.scrollHeight > sheet.clientHeight + 2;
+      if (isOverflow) {
+        badge.textContent = "警告：內容超出 A4 單頁，請精簡文字";
+        badge.classList.add("overflow");
+      } else {
+        badge.textContent = "A4 單頁檢核：通過（未溢出）";
+      }
+    });
+  </script>
+</body>
+</html>
